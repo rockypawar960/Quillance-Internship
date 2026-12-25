@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Expiry Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Document Expiry Tracker</h1>
+      <p>Apne important documents ek jagah rakhein, expiry se pehle alert paayein.</p>
+    </div>
+    <button type="button" id="notifyBtn" class="secondary">Enable notifications</button>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><span id="totalCount">0</span>Total</div>
+      <div class="stat valid"><span id="validCount">0</span>Valid</div>
+      <div class="stat soon"><span id="soonCount">0</span>Expiring in 30 days</div>
+      <div class="stat expired"><span id="expiredCount">0</span>Expired</div>
+    </section>
+
+    <section id="alerts" class="card alerts" hidden>
+      <h2>Expiry alerts</h2>
+      <ul id="alertList"></ul>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add document</h2>
+      <form id="docForm">
+        <label>Document name
+          <input type="text" id="name" maxlength="80" required placeholder="e.g. Driving Licence">
+        </label>
+        <label>Category
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Driving Licence</option>
+            <option>Insurance</option>
+            <option>Vehicle Registration</option>
+            <option>Certificate</option>
+            <option>Passport / ID</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Issue date
+          <input type="date" id="issueDate" required>
+        </label>
+        <label>Expiry date
+          <input type="date" id="expiryDate" required>
+        </label>
+        <p id="formError" class="error" role="alert"></p>
+        <div class="actions">
+          <button type="submit" id="submitBtn">Add document</button>
+          <button type="button" id="cancelBtn" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>Saved documents</h2>
+        <input type="search" id="search" placeholder="Search by name" aria-label="Search by name">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th>Issued</th><th>Expires</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="docRows"></tbody>
+        </table>
+      </div>
+      <p id="emptyMsg" class="empty"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
